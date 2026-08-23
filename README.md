@@ -234,7 +234,7 @@ gas-industry-well-candidate-ml/
 │       └── to_be_process.png
 │
 └── legacy/
-    └── vkr_colab_export.py
+    └── gas_industry_well_candidate_colab_export.py
 ```
 
 ## Quick Start
