@@ -1,0 +1,33 @@
+name: GTM API benchmark
+on:
+  push:
+    branches: [feat/checkpoint-3-llm-costs]
+    paths: [gtm_costs/run.py]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    if: github.event.head_commit.message == 'Run GTM benchmark on synthetic inputs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gpt-oss-20b, gpt-oss-120b, Mistral-Small-3.2-24B-Instruct-2506]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run anonymous API calls on synthetic data
+        run: python -u -m gtm_costs.run --model ${{ matrix.model }} --output runs.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gtm-${{ matrix.model }}
+          path: runs.jsonl
+          retention-days: 7
