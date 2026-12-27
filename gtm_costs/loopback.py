@@ -21,7 +21,6 @@ def main():
     model = "ministral-3:" + args.size
     run.URL = ENDPOINT + "/v1/chat/completions"
     run.TIMEOUT = 300
-    run.RATES.update(RATES)
     with urlopen(ENDPOINT + "/api/tags", timeout=10) as response:
         info = next(m for m in json.load(response)["models"] if m["name"] == model)
         print("GTM_MODEL", json.dumps(info, ensure_ascii=False))
@@ -33,7 +32,7 @@ def main():
     with closing(demo_db()) as db, args.output.open("x", encoding="utf-8") as file:
         for case in read_cases():
             row = run.run_one(db, model, case)
-            row.update(run.totals(row))
+            row.update(run.totals(row, RATES))
             line = json.dumps(row, ensure_ascii=False, separators=(",", ":"))
             file.write(line + "\n")
             file.flush()

@@ -42,13 +42,13 @@ SYSTEM = """Ты готовишь короткую записку геологу
 Никогда не выбирай между спорными значениями. Не добавляй сведений вне карточки."""
 
 
-def cost(model, inputs, outputs, cached=0):
+def cost(model, inputs, outputs, cached=0, rates=RATES):
     """List price in USD. The prompt counter already includes cached tokens."""
     if inputs is None or outputs is None:
         return None
     if not (0 <= cached <= inputs and outputs >= 0):
         raise ValueError("Invalid token counts")
-    pin, pout = map(Decimal, RATES[model])
+    pin, pout = map(Decimal, rates[model])
     return ((inputs - cached) * pin + cached * pin + outputs * pout) / 1_000_000
 
 
@@ -140,14 +140,14 @@ def run_one(db, model, case, *, request=query, sleep=time.sleep):
             "result": reason, "answer": text}
 
 
-def totals(row):
+def totals(row, rates=RATES):
     """Report unknown usage as null, never silently drop an unmetered attempt."""
     calls = row["calls"]
     def count(name):
         return sum(c[name] for c in calls) if all(c[name] is not None for c in calls) else None
     inputs, outputs = count("input"), count("output")
     total = inputs + outputs if None not in (inputs, outputs) else None
-    charge = cost(row["model"], inputs, outputs, sum(c["cached"] or 0 for c in calls))
+    charge = cost(row["model"], inputs, outputs, sum(c["cached"] or 0 for c in calls), rates)
     return {"n_calls": len(calls), "input": inputs, "output": outputs, "total": total,
             "list_usd": None if charge is None else format(charge, "f"), "charged_usd": "0"}
 
