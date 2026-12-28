@@ -2,6 +2,8 @@
 
 [![Python CI](https://github.com/pureicorn/gas-industry-well-candidate-ml/actions/workflows/python-ci.yml/badge.svg)](https://github.com/pureicorn/gas-industry-well-candidate-ml/actions/workflows/python-ci.yml)
 
+[Чекпоинт 3. Экономика LLM-пайплайна](gtm_costs/README.md) · [Замеры и расчёты](gtm_costs/RESULTS.md) · [График расходов](gtm_costs/budget.svg)
+
 [Чекпоинт 2. Сборка контекста для LLM](gtm_context/README.md) · [Результаты по 34 запросам](gtm_context/RESULTS.md)
 
 **Bachelor thesis project · Gas Industry · Business Analysis · ML · XAI · Decision Support**
