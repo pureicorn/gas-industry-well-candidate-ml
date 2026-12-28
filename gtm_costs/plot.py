@@ -112,3 +112,6 @@ def draw(stats, local, target):
              "Тарифы без НДС, расчёт на наблюдаемом составе задач.", fontsize=11, color=MUTED)
     fig.savefig(target, format="svg", metadata={"Date": None})
     plt.close(fig)
+    # Keep generated SVG diffs clean without changing path geometry.
+    lines = target.read_text("utf-8").splitlines()
+    target.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8", newline="\n")

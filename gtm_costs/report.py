@@ -185,7 +185,7 @@ def server_tables(data, stats, local):
     lines = [
         "", "## Собственная станция с Ministral 3B", "",
         "![Месячный бюджет по числу решённых задач](budget.svg)", "",
-        "Расчёт для одного мини-ПК без дискретной видеокарты. Подставляем длины из журнала Ministral 3B. "
+        "Расчёт для одного мини-ПК без дискретной видеокарты. Используем измеренные длительности из журнала Ministral 3B. "
         "Профиль прихода, конфигурация и источники приведены в [описании расчёта](README.md).",
         "",
         "| Статья | Расчёт | Значение |",
@@ -198,8 +198,10 @@ def server_tables(data, stats, local):
         f"| Все постоянные затраты F | Сумма трёх строк | {number(local['fixed'], 5)} USD/мес. |",
         f"| Наибольший контекст одного вызова | Максимум входа, выхода и их суммы по отдельности | "
         f"{local['peak_input']} / {local['peak_output']} / {local['peak_total']} токенов |",
-        f"| Измерено на наборе | Сумма времени {s['runs']} запусков, включая {s['calls']} "
-        f"вызовов и {s['retries']} повторов | {number(local['measured_s'], 5)} с |",
+        f"| Измерено на наборе | Запусков — {s['runs']}, вызовов — {s['calls']}, "
+        f"повторов — {s['retries']} | {number(local['measured_s'], 5)} с |",
+        f"| Попытки на решение | Все вызовы / решённые задачи | "
+        f"{s['calls']} / {s['solved']} = {number(s['calls']/s['solved'], 4)} |",
         f"| Оценка для мини-ПК | {number(local['measured_s'], 5)} / {number(hw.speed_factor)} "
         f"| {number(local['batch_s'], 5)} с |",
         f"| Работа на решение t | Время на весь набор / {s['solved']} | {number(local['seconds'], 5)} с |",
@@ -213,7 +215,7 @@ def server_tables(data, stats, local):
         "",
         "Время учитывает все обращения, включая неудачи. На своём сервере принимаем "
         "80% измеренной производительности CPU исполнителя GitHub при тех же длинах. "
-        "Это оценка со страховым запасом. Сравнение при другой скорости приведено ниже.",
+        "Это допущение для планирования. Сравнение при другой скорости приведено ниже.",
         "",
         "### Границы выгодности", "",
         "Сравниваем F + v × N с ценой API за N решений. При нулевой абонентской плате "
@@ -246,7 +248,7 @@ def server_tables(data, stats, local):
         f"наблюдаемой стоимости решения — {NAMES[best]}. Если даже на пределе API "
         "дешевле, то и при меньшей нагрузке станция не окупается.", "",
         "| Сценарий | Мощность, решений/мес. | Станция, USD при C | "
-        "3B по API, USD при C | Минимум API, USD при C |",
+        "3B по API, USD при C | 8B по API, USD при C |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     for label, assumptions in alternatives:
@@ -254,7 +256,7 @@ def server_tables(data, stats, local):
         n = alt["capacity"]
         lines.append(f"| {label} | {integers(n)} | {number(local_bill(n, alt))} | "
                      f"{number(API_FIXED + stats[OPEN]['unit'] * n)} | "
-                     f"{number(API_FIXED + stats[best]['unit'] * n)} |")
+                     f"{number(API_FIXED + stats['ministral-3:8b']['unit'] * n)} |")
     threshold = local_bill(cap, local) / cap
     lines += ["", f"Чтобы сравняться со станцией на её пределе, полная цена API должна "
               f"достичь {number(threshold, 8)} USD за решение при постоянной части 0 USD. "
