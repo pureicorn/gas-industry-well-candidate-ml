@@ -1,0 +1,70 @@
+[
+  {
+    "job_url": "https://github.com/pureicorn/gas-industry-well-candidate-ml/actions/runs/52160316871/job/161291463036",
+    "sha": "0e8682c1f89e26fe9846721ebf77a3e017063a38",
+    "image": "ubuntu-26.04",
+    "python": "3.12.16",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "vcpus": 4,
+    "ollama": "0.40.26",
+    "model": {
+      "name": "ministral-3:3b",
+      "model": "ministral-3:3b",
+      "modified_at": "2026-12-27T19:33:21.896542468Z",
+      "size": 2953840808,
+      "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "mistral3",
+        "families": [
+          "mistral3"
+        ],
+        "parameter_size": "3.8B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 3072,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ]
+    }
+  },
+  {
+    "job_url": "https://github.com/pureicorn/gas-industry-well-candidate-ml/actions/runs/52160316871/job/161291463410",
+    "sha": "0e8682c1f89e26fe9846721ebf77a3e017063a38",
+    "image": "ubuntu-26.04",
+    "python": "3.12.16",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "vcpus": 4,
+    "ollama": "0.40.26",
+    "model": {
+      "name": "ministral-3:8b",
+      "model": "ministral-3:8b",
+      "modified_at": "2026-12-27T19:33:39.599875396Z",
+      "size": 6022236616,
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "mistral3",
+        "families": [
+          "mistral3"
+        ],
+        "parameter_size": "8.9B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ]
+    }
+  }
+]
